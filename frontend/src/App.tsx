@@ -101,20 +101,40 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [launched, setLaunched] = useState(false)
+  const [numberDisplay, setNumberDisplay] = useState<Record<string, string>>({})
 
   const goToMetric = (metricName: string) => {
     setTab('explain')
     setScrollToMetricId(getMetricId(metricName))
   }
 
+  const numericKeys = ['age', 'bmi', 'systolic_bp', 'diastolic_bp', 'hba1c', 'blood_glucose'] as const
+  const optionalNumericKeys = ['systolic_bp', 'diastolic_bp', 'hba1c', 'blood_glucose']
+
   const update = (key: keyof AssessRequest, value: string | number) => {
-    const n = Number(value)
-    setForm((prev) => ({
-      ...prev,
-      [key]: typeof value === 'string' ? value : (Number.isNaN(n) ? value : n),
-    }))
+    let normalized: string | number = value
+    if (typeof value === 'string' && value !== '') {
+      const stripped = value.replace(/^0+(?=\d)/, '')
+      normalized = stripped === '' ? '0' : stripped
+    }
+    const n = Number(normalized)
+    const next = Number.isNaN(n) ? normalized : n
+    setForm((prev) => ({ ...prev, [key]: next }))
+    if (numericKeys.includes(key as typeof numericKeys[number])) {
+      const isEmpty = typeof value === 'string' && value === ''
+      const isOptionalCleared = optionalNumericKeys.includes(key) && value === 0
+      const display =
+        isEmpty || isOptionalCleared ? '' : typeof normalized === 'string' ? normalized : String(normalized)
+      setNumberDisplay((prev) => ({ ...prev, [key]: display }))
+    }
     setError(null)
     setResult(null)
+  }
+
+  const numInputValue = (key: string, formVal: number | null | undefined): string => {
+    if (numberDisplay[key] !== undefined) return numberDisplay[key]
+    if (formVal == null) return ''
+    return String(formVal)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -195,9 +215,6 @@ function App() {
       <header className="app-header">
         <div className="menu-wrapper">
           <div className="sidebar-top">
-            <button type="button" className="menu-trigger" aria-label="Open menu" aria-expanded="false">
-              <span className="menu-trigger-dots" aria-hidden="true">⋮</span>
-            </button>
             <div className="header-brand">
               <button type="button" className="header-brand-button" onClick={() => setLaunched(false)} aria-label="Back to FitLife home">
                 <Logo className="app-header-logo" showText={true} />
@@ -293,10 +310,11 @@ function App() {
         <label>
           <button type="button" className="metric-label-link" onClick={() => goToMetric('Age')}>Age</button>
           <input
-            type="number"
-            min={1}
-            max={120}
-            value={form.age}
+            type="text"
+            inputMode="numeric"
+            minLength={1}
+            maxLength={3}
+            value={numInputValue('age', form.age)}
             onChange={(e) => update('age', e.target.value)}
             required
           />
@@ -311,11 +329,9 @@ function App() {
         <label>
           <button type="button" className="metric-label-link" onClick={() => goToMetric('BMI')}>BMI</button>
           <input
-            type="number"
-            min={10}
-            max={70}
-            step={0.1}
-            value={form.bmi}
+            type="text"
+            inputMode="decimal"
+            value={numInputValue('bmi', form.bmi)}
             onChange={(e) => update('bmi', e.target.value)}
             required
           />
@@ -323,10 +339,9 @@ function App() {
         <label>
           <button type="button" className="metric-label-link" onClick={() => goToMetric('Systolic BP')}>Systolic BP (mmHg)</button>
           <input
-            type="number"
-            min={60}
-            max={250}
-            value={form.systolic_bp ?? ''}
+            type="text"
+            inputMode="numeric"
+            value={numInputValue('systolic_bp', form.systolic_bp)}
             onChange={(e) => update('systolic_bp', e.target.value === '' ? 0 : e.target.value)}
             placeholder="e.g. 120"
           />
@@ -334,10 +349,9 @@ function App() {
         <label>
           <button type="button" className="metric-label-link" onClick={() => goToMetric('Diastolic BP')}>Diastolic BP (mmHg)</button>
           <input
-            type="number"
-            min={40}
-            max={200}
-            value={form.diastolic_bp ?? ''}
+            type="text"
+            inputMode="numeric"
+            value={numInputValue('diastolic_bp', form.diastolic_bp)}
             onChange={(e) => update('diastolic_bp', e.target.value === '' ? 0 : e.target.value)}
             placeholder="e.g. 80"
           />
@@ -394,11 +408,9 @@ function App() {
         <label>
           <button type="button" className="metric-label-link" onClick={() => goToMetric('HbA1c')}>HbA1c (%)</button>
           <input
-            type="number"
-            min={0}
-            max={20}
-            step={0.1}
-            value={form.hba1c ?? ''}
+            type="text"
+            inputMode="decimal"
+            value={numInputValue('hba1c', form.hba1c)}
             onChange={(e) => update('hba1c', e.target.value === '' ? 0 : e.target.value)}
             placeholder="e.g. 5.5"
           />
@@ -406,10 +418,9 @@ function App() {
         <label>
           <button type="button" className="metric-label-link" onClick={() => goToMetric('Blood glucose')}>Blood glucose (mg/dL)</button>
           <input
-            type="number"
-            min={0}
-            max={500}
-            value={form.blood_glucose ?? ''}
+            type="text"
+            inputMode="numeric"
+            value={numInputValue('blood_glucose', form.blood_glucose)}
             onChange={(e) => update('blood_glucose', e.target.value === '' ? 0 : e.target.value)}
             placeholder="e.g. 100"
           />

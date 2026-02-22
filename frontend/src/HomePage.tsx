@@ -37,7 +37,7 @@ export function HomePage({ onNavigate }: { onNavigate: (tab: 'metrics' | 'log' |
       <div className="card">
         <h2>Welcome to FitLife</h2>
         <p className="page-intro" style={{ marginBottom: 0 }}>
-          FitLife helps you understand your cardiovascular and diabetes risk and gives you personalized nutrition and activity guidance based on your health metrics. 
+          FitLife helps you understand your cardiovascular disease and diabetes risk and gives you personalized nutrition and activity guidance based on your health metrics. 
           Use the menu above to get started.
         </p>
       </div>

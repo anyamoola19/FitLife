@@ -180,33 +180,6 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-.menu-trigger {
-  flex-shrink: 0;
-  width: 48px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-card);
-  border: none;
-  border-right: 1px solid var(--border);
-  cursor: pointer;
-  color: var(--text-muted);
-  transition: color 0.2s, background 0.2s;
-}
-
-.menu-trigger:hover {
-  color: var(--green-accent);
-  background: rgba(45, 157, 106, 0.06);
-}
-
-.menu-trigger-dots {
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
 .header-brand {
   border-right: none;
   box-shadow: none;
@@ -418,20 +391,23 @@ label {
   display: inline-block;
   background: none;
   border: none;
-  padding: 0;
-  margin: 0;
+  padding: 0.2em 0.35em;
+  margin: -0.2em -0.35em;
   font-size: inherit;
   font-weight: inherit;
   font-family: inherit;
-  color: var(--green-accent);
-  text-decoration: none;
+  color: #165834;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   cursor: pointer;
   text-align: left;
-  transition: color 0.2s;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
 }
 
 .metric-label-link:hover {
-  color: var(--green-accent-dim);
+  color: var(--green-accent);
+  background: rgba(45, 157, 106, 0.1);
 }
 
 input,
@@ -455,6 +431,18 @@ select:focus {
 
 input::placeholder {
   color: #9ca3af;
+}
+
+/* Hide number input spinners (up/down arrows) so typing isn’t affected */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 button {
