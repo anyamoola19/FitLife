@@ -1,6 +1,6 @@
 # Layer 2 — Feature Engineering Outputs
 
-Feature-enhanced datasets for VitalSteps. Run `python scripts/feature_engineering.py` (or `run_feature_engineering.bat`) after Layer 1 cleaning.
+Feature-enhanced datasets for FitLife. Run `python scripts/feature_engineering.py` (or `run_feature_engineering.bat`) after Layer 1 cleaning.
 
 ## Feature Reference
 

@@ -1,5 +1,5 @@
 """
-VitalSteps — Dataset Cleaning Script
+FitLife — Dataset Cleaning Script
 Datasets: cardio_train.csv + diabetes_prediction_dataset.csv
 """
 
@@ -188,7 +188,7 @@ diabetes['glycemic_activity_response'] = scaler.fit_transform(
     diabetes[['hba1c', 'blood_glucose']].values.mean(axis=1).reshape(-1, 1)
 ).round(3).flatten()
 
-# Age group (useful for VitalSteps segmentation)
+# Age group (useful for FitLife segmentation)
 diabetes['age_group'] = pd.cut(
     diabetes['age'],
     bins=[0, 40, 60, 80, 120],

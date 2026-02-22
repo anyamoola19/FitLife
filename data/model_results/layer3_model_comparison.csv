@@ -1,0 +1,11 @@
+Model,F1 (Test),AUC-ROC (Test),CV F1 (mean),CV AUC (mean),Task,Precision (Test),Recall (Test),CV Precision,CV Recall,Accuracy (Test),CV Accuracy,RMSE (Test),R² (Test),CV RMSE,CV R²,CV AUC
+Logistic Regression,0.6979,0.8445,0.6976,0.8446,Fall/Injury Risk,,,,,,,,,,,
+Random Forest,0.9463,0.9961,0.9439,0.9959,Fall/Injury Risk,,,,,,,,,,,
+Logistic Regression,,,,,Dropout Prediction,0.8487,0.7539,0.8448,0.7625,,,,,,,
+Gradient Boosting,,,,,Dropout Prediction,0.9773,0.8695,0.9807,0.8654,,,,,,,
+K-Nearest Neighbors,,,,,Safe Activity,,,,,0.9643,0.9623,,,,,
+Decision Tree,,,,,Safe Activity,,,,,0.9684,0.9667,,,,,
+Ridge Regression,,,,,Glycemic Response,,,,,,,0.0003,1.0,0.0003,1.0,
+Random Forest Regressor,,,,,Glycemic Response,,,,,,,0.0,1.0,0.0,1.0,
+Logistic Regression,,0.8942,,,Adherence Forecast,,,,,,,,,,,0.8953
+SVM,,0.9839,,,Adherence Forecast,,,,,,,,,,,0.9853

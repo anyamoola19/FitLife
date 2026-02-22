@@ -1,11 +1,11 @@
 """
-Layer 2 — Feature Engineering for VitalSteps
+Layer 2 — Feature Engineering for FitLife
 =============================================
 Derives clinically meaningful features that demonstrate understanding of both
 the data and the health domain. These features drive the personalization engine
 and model building (Layers 3–6).
 
-Feature documentation follows the VitalSteps specification. Where direct clinical
+Feature documentation follows the FitLife specification. Where direct clinical
 data is unavailable, we use evidence-based proxies and document limitations.
 """
 
@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CLEANED_DIR = PROJECT_ROOT / "data" / "cleaned"
 FEATURES_DIR = PROJECT_ROOT / "data" / "features"
 
-# VitalSteps outputs (from data/cleaned/cleaned_data.py) may be in project root
+# FitLife outputs (from data/cleaned/cleaned_data.py) may be in project root
 CARDIO_INPUT = PROJECT_ROOT / "cardio_clean.csv"
 DIABETES_INPUT = PROJECT_ROOT / "diabetes_clean.csv"
 
@@ -316,7 +316,7 @@ def apply_features_diabetes(df: pd.DataFrame) -> pd.DataFrame:
 def main():
     """Run Layer 2 feature engineering and save outputs."""
     print("=" * 60)
-    print("Layer 2 — Feature Engineering (VitalSteps)")
+    print("Layer 2 — Feature Engineering (FitLife)")
     print("=" * 60)
 
     FEATURES_DIR.mkdir(parents=True, exist_ok=True)
